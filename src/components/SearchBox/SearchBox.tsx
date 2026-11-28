@@ -1,5 +1,16 @@
+import type { ChangeEvent } from 'react';
 import css from './SearchBox.module.css';
 
-export default function SearchBox() {
-  return <input className={css.input} type="text" placeholder="Search notes" />;
+interface SearchBoxProps {
+  onSearch: (value: string) => void;
+}
+
+export default function SearchBox({ onSearch }: SearchBoxProps) {
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    onSearch(event.target.value);
+  };
+
+  return (
+    <input className={css.input} type="text" placeholder="Search notes" onChange={handleChange} />
+  );
 }

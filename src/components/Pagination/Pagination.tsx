@@ -9,10 +9,22 @@ const ReactPaginate =
   (ReactPaginateModule as unknown as PaginateModule).default ??
   (ReactPaginateModule as unknown as ComponentType<ReactPaginateProps>);
 
-export default function Pagination() {
+interface PaginationProps {
+  totalPages: number;
+  currentPage: number;
+  onPageChange: (page: number) => void;
+}
+
+export default function Pagination({ totalPages, currentPage, onPageChange }: PaginationProps) {
+  const handlePageChange = ({ selected }: { selected: number }) => {
+    onPageChange(selected + 1);
+  };
+
   return (
     <ReactPaginate
-      pageCount={5}
+      pageCount={totalPages}
+      forcePage={currentPage - 1}
+      onPageChange={handlePageChange}
       pageRangeDisplayed={5}
       marginPagesDisplayed={1}
       containerClassName={css.pagination}
