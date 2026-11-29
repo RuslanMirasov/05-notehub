@@ -34,12 +34,10 @@ export default function App() {
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
+  const handleLastNoteDeleted = () => setPage(prev => Math.max(1, prev - 1));
 
   const notes = data?.notes ?? [];
   const totalPages = data?.totalPages ?? 0;
-  if (totalPages > 0 && page > totalPages) {
-    setPage(totalPages);
-  }
 
   return (
     <div className={css.app}>
@@ -56,7 +54,7 @@ export default function App() {
       {(isLoading || isPlaceholderData) && <Loader />}
       {isError && <ErrorMessage />}
       {isSuccess && notes.length === 0 && <EmptyState />}
-      {notes.length > 0 && <NoteList notes={notes} />}
+      {notes.length > 0 && <NoteList notes={notes} onLastNoteDeleted={handleLastNoteDeleted} />}
 
       {isModalOpen && (
         <Modal onClose={closeModal}>

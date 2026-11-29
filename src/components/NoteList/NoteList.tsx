@@ -6,14 +6,18 @@ import css from './NoteList.module.css';
 
 interface NoteListProps {
   notes: Note[];
+  onLastNoteDeleted: () => void;
 }
 
-export default function NoteList({ notes }: NoteListProps) {
+export default function NoteList({ notes, onLastNoteDeleted }: NoteListProps) {
   const queryClient = useQueryClient();
 
   const { mutate, isPending, variables } = useMutation({
     mutationFn: deleteNote,
     onSuccess: async () => {
+      if (notes.length === 1) {
+        onLastNoteDeleted();
+      }
       await queryClient.invalidateQueries({ queryKey: ['notes'] });
       toast.success('Note deleted');
     },
